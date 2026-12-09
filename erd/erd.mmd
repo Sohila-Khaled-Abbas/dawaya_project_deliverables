@@ -1,0 +1,61 @@
+erDiagram
+    categories ||--o{ products : "classifies"
+    branches ||--o{ pharmacists : "employs"
+    branches ||--o{ sales : "hosts"
+    pharmacists ||--o{ sales : "processes"
+    customers |o--o{ sales : "places"
+    sales ||--|{ sale_items : "contains"
+    products ||--o{ sale_items : "sold_in"
+
+    categories {
+        SERIAL category_id PK
+        VARCHAR category_name UK
+    }
+
+    branches {
+        SERIAL branch_id PK
+        VARCHAR branch_code UK
+        VARCHAR branch_name UK
+        VARCHAR branch_address
+        DATE opened_date
+    }
+
+    pharmacists {
+        SERIAL pharmacist_id PK
+        VARCHAR pharmacist_code UK
+        VARCHAR pharmacist_name
+        INTEGER branch_id FK
+    }
+
+    customers {
+        SERIAL customer_id PK
+        VARCHAR customer_code UK
+        VARCHAR customer_name
+        VARCHAR customer_phone UK
+    }
+
+    products {
+        SERIAL product_id PK
+        VARCHAR product_code UK
+        VARCHAR product_name
+        INTEGER category_id FK
+        NUMERIC unit_price
+    }
+
+    sales {
+        SERIAL sale_id PK
+        VARCHAR transaction_code UK
+        TIMESTAMP transaction_date
+        INTEGER branch_id FK
+        INTEGER pharmacist_id FK
+        INTEGER customer_id FK
+        VARCHAR payment_method
+    }
+
+    sale_items {
+        SERIAL sale_item_id PK
+        INTEGER sale_id FK
+        INTEGER product_id FK
+        NUMERIC unit_price
+        INTEGER quantity_sold
+    }
