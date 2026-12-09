@@ -1,0 +1,64 @@
+Table categories {
+  category_id integer [pk, increment]
+  category_name varchar(100) [not null, unique]
+}
+
+Table branches {
+  branch_id integer [pk, increment]
+  branch_code varchar(10) [not null, unique]
+  branch_name varchar(100) [not null, unique]
+  branch_address varchar(255) [not null]
+  opened_date date
+}
+
+Table pharmacists {
+  pharmacist_id integer [pk, increment]
+  pharmacist_code varchar(10) [not null, unique]
+  pharmacist_name varchar(100) [not null]
+  branch_id integer [not null]
+}
+
+Table customers {
+  customer_id integer [pk, increment]
+  customer_code varchar(10) [not null, unique]
+  customer_name varchar(100) [not null]
+  customer_phone varchar(11) [not null, unique]
+}
+
+Table products {
+  product_id integer [pk, increment]
+  product_code varchar(10) [not null, unique]
+  product_name varchar(150) [not null]
+  category_id integer [not null]
+  unit_price numeric(10,2) [not null]
+}
+
+Table sales {
+  sale_id integer [pk, increment]
+  transaction_code varchar(12) [not null, unique]
+  transaction_date timestamp [not null]
+  branch_id integer [not null]
+  pharmacist_id integer [not null]
+  customer_id integer
+  payment_method varchar(20) [not null]
+}
+
+Table sale_items {
+  sale_item_id integer [pk, increment]
+  sale_id integer [not null]
+  product_id integer [not null]
+  unit_price numeric(10,2) [not null]
+  quantity_sold integer [not null]
+
+  indexes {
+    (sale_id, product_id) [unique]
+  }
+}
+
+Ref: products.category_id > categories.category_id
+Ref: pharmacists.branch_id > branches.branch_id
+Ref: sales.branch_id > branches.branch_id
+Ref: sales.pharmacist_id > pharmacists.pharmacist_id
+Ref: sales.customer_id > customers.customer_id
+Ref: sale_items.sale_id > sales.sale_id
+Ref: sale_items.product_id > products.product_id
